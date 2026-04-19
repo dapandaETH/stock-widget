@@ -1,0 +1,51 @@
+<h2>iOS Lock Screen Widget Formats</h2>
+<p class="subtitle">Lock screen widgets appear below the clock. Apple offers three shapes:</p>
+
+<div class="cards">
+  <div class="card" data-choice="circular" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:32px;">
+      <div style="width:80px;height:80px;background:#1c1c1e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;">
+        <div style="font-size:10px;opacity:0.6;">AAPL</div>
+        <div style="font-size:15px;font-weight:600;">+2.3%</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Circular</h3>
+      <p>Ticker + % change only. Very glanceable, minimal info. Great for monitoring one stock.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="rectangular" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:32px;">
+      <div style="width:180px;height:60px;background:#1c1c1e;border-radius:14px;display:flex;align-items:center;justify-content:space-around;color:white;padding:0 12px;">
+        <div style="text-align:center;">
+          <div style="font-size:9px;opacity:0.6;">AAPL</div>
+          <div style="font-size:13px;font-weight:600;">$198.45</div>
+        </div>
+        <div style="width:1px;height:30px;background:#333;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:9px;opacity:0.6;">GOOGL</div>
+          <div style="font-size:13px;font-weight:600;">$175.20</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Rectangular</h3>
+      <p>2-3 stocks with price and change. Best balance of information and lock screen space.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="inline" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:32px;">
+      <div style="background:#1c1c1e;border-radius:10px;padding:6px 14px;color:white;font-size:13px;display:flex;align-items:center;gap:8px;">
+        <span style="opacity:0.6;">AAPL</span>
+        <span style="font-weight:600;">$198.45</span>
+        <span style="color:#34c759;">▲2.3%</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Inline</h3>
+      <p>Single line of text — one ticker, one price, one change. Minimal but always visible.</p>
+    </div>
+  </div>
+</div>

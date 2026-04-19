@@ -1,0 +1,26 @@
+name: StockWidget
+options:
+  bundleIdPrefix: com.user
+targets:
+  StockWidgetApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: StockWidgetApp
+    settings:
+      INFOPLIST_FILE: StockWidgetApp/Info.plist
+    dependencies:
+      - target: StockWidgetExtension
+
+  StockWidgetExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: StockWidgetExtension
+    settings:
+      INFOPLIST_FILE: StockWidgetExtension/Info.plist
+      PRODUCT_BUNDLE_IDENTIFIER: com.user.StockWidget.extension
+    entitlements:
+      path: StockWidgetExtension/StockWidgetExtension.entitlements

@@ -1,0 +1,73 @@
+<h2>iOS Widget Sizes</h2>
+<p class="subtitle">Apple offers 3 home screen widget sizes. Which do you want to target?</p>
+
+<div class="cards">
+  <div class="card" data-choice="small" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div style="width:120px;height:120px;background:#1c1c1e;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;">
+        <div style="font-size:11px;opacity:0.6;margin-bottom:4px;">AAPL</div>
+        <div style="font-size:18px;font-weight:600;">$198.45</div>
+        <div style="font-size:12px;color:#34c759;">+2.34%</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Small (2×2)</h3>
+      <p>Shows one stock — ticker, price, and daily change. Simple and glanceable.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="medium" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div style="width:260px;height:120px;background:#1c1c1e;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;color:white;">
+        <div style="display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:11px;opacity:0.6;">AAPL</div>
+          <div style="font-size:16px;font-weight:600;">$198.45</div>
+          <div style="font-size:11px;color:#34c759;">+2.34%</div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:11px;opacity:0.6;">GOOGL</div>
+          <div style="font-size:16px;font-weight:600;">$175.20</div>
+          <div style="font-size:11px;color:#ff3b30;">-0.87%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Medium (4×2)</h3>
+      <p>Shows 2-4 stocks side by side with sparkline or mini chart. Good balance of info and space.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="large" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div style="width:260px;height:260px;background:#1c1c1e;border-radius:20px;padding:16px;color:white;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Watchlist</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;">AAPL</span>
+            <span style="font-size:12px;font-weight:500;">$198.45</span>
+            <span style="font-size:11px;color:#34c759;">+2.34%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;">GOOGL</span>
+            <span style="font-size:12px;font-weight:500;">$175.20</span>
+            <span style="font-size:11px;color:#ff3b30;">-0.87%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;">MSFT</span>
+            <span style="font-size:12px;font-weight:500;">$415.60</span>
+            <span style="font-size:11px;color:#34c759;">+1.12%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;">TSLA</span>
+            <span style="font-size:12px;font-weight:500;">$245.80</span>
+            <span style="font-size:11px;color:#ff3b30;">-1.53%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Large (4×4)</h3>
+      <p>Full watchlist view with 5-8 stocks. Most information, but takes significant screen real estate.</p>
+    </div>
+  </div>
+</div>
