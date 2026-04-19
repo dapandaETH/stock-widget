@@ -21,6 +21,6 @@ targets:
       - path: StockWidgetExtension
     settings:
       INFOPLIST_FILE: StockWidgetExtension/Info.plist
-      PRODUCT_BUNDLE_IDENTIFIER: com.user.StockWidget.extension
+      PRODUCT_BUNDLE_IDENTIFIER: com.9K7KS4YY22.StockWidgetApp.extension
     entitlements:
       path: StockWidgetExtension/StockWidgetExtension.entitlements
