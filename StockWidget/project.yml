@@ -1,6 +1,6 @@
 name: StockWidget
 options:
-  bundleIdPrefix: com.user
+  bundleIdPrefix: com.9K7KS4YY22
 targets:
   StockWidgetApp:
     type: application
