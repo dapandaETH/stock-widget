@@ -7,8 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		11A8CD48E4179E29D77DD5B0 /* StockWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93025D016BCA9B01B72BBE8C /* StockWidgetApp.swift */; };
+		44078DB6FE4E34F639A33B70 /* StockQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199A687547D7776C4512E755 /* StockQuote.swift */; };
+		4CE492D75F045849F4D52FAF /* StockWidgetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51CBBA324FBA4513B026F38 /* StockWidgetExtension.swift */; };
+		5F5259A837C5C29B3D4DA03A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF82E5794BE93471E30C081E /* Assets.xcassets */; };
 		73BA12E3840B83F793A6DB5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98232BBC268409722E4E77F0 /* Assets.xcassets */; };
 		91BC52A02E9B9BE1D44CAAFD /* StockWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 45F48519DC12651828D29F52 /* StockWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9976EBFBAA9D3FB33F6863D6 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 362323DE9BE86D85B4791456 /* NetworkService.swift */; };
+		F1CAF9C847413BA382317857 /* StockWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF57B28C86A41CF46BF4A343 /* StockWidgetBundle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,12 +42,18 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		199A687547D7776C4512E755 /* StockQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockQuote.swift; sourceTree = "<group>"; };
 		286B50CF286C2217BF3E831C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		362323DE9BE86D85B4791456 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		45F48519DC12651828D29F52 /* StockWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = StockWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		827F6E50AED2F1AA059DFEAC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		93025D016BCA9B01B72BBE8C /* StockWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockWidgetApp.swift; sourceTree = "<group>"; };
 		98232BBC268409722E4E77F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AF82E5794BE93471E30C081E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D11F99363427E19D534EBC9A /* StockWidgetApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StockWidgetApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4B322DF5D2AB96AB1C67290 /* StockWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StockWidgetExtension.entitlements; sourceTree = "<group>"; };
+		D51CBBA324FBA4513B026F38 /* StockWidgetExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockWidgetExtension.swift; sourceTree = "<group>"; };
+		EF57B28C86A41CF46BF4A343 /* StockWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockWidgetBundle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -57,8 +69,13 @@
 		398581CA8ED122B012E19A6F /* StockWidgetExtension */ = {
 			isa = PBXGroup;
 			children = (
+				AF82E5794BE93471E30C081E /* Assets.xcassets */,
 				286B50CF286C2217BF3E831C /* Info.plist */,
+				362323DE9BE86D85B4791456 /* NetworkService.swift */,
+				199A687547D7776C4512E755 /* StockQuote.swift */,
+				EF57B28C86A41CF46BF4A343 /* StockWidgetBundle.swift */,
 				D4B322DF5D2AB96AB1C67290 /* StockWidgetExtension.entitlements */,
+				D51CBBA324FBA4513B026F38 /* StockWidgetExtension.swift */,
 			);
 			path = StockWidgetExtension;
 			sourceTree = "<group>";
@@ -68,6 +85,7 @@
 			children = (
 				98232BBC268409722E4E77F0 /* Assets.xcassets */,
 				827F6E50AED2F1AA059DFEAC /* Info.plist */,
+				93025D016BCA9B01B72BBE8C /* StockWidgetApp.swift */,
 			);
 			path = StockWidgetApp;
 			sourceTree = "<group>";
@@ -89,6 +107,7 @@
 			buildConfigurationList = 938A6ED6B756AF7EFD74B946 /* Build configuration list for PBXNativeTarget "StockWidgetExtension" */;
 			buildPhases = (
 				942D624A78A50EDF4251AC6D /* Sources */,
+				9AF1E75F4521F3CDA01A0E8E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -161,6 +180,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9AF1E75F4521F3CDA01A0E8E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F5259A837C5C29B3D4DA03A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -168,6 +195,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11A8CD48E4179E29D77DD5B0 /* StockWidgetApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -175,6 +203,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9976EBFBAA9D3FB33F6863D6 /* NetworkService.swift in Sources */,
+				44078DB6FE4E34F639A33B70 /* StockQuote.swift in Sources */,
+				F1CAF9C847413BA382317857 /* StockWidgetBundle.swift in Sources */,
+				4CE492D75F045849F4D52FAF /* StockWidgetExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
