@@ -5,22 +5,32 @@ targets:
   StockWidgetApp:
     type: application
     platform: iOS
-    deploymentTarget: "16.0"
+    deploymentTarget: "16.1"
     sources:
       - path: StockWidgetApp
+      - path: Shared
     settings:
       INFOPLIST_FILE: StockWidgetApp/Info.plist
     dependencies:
       - target: StockWidgetExtension
+    capabilities:
+      - com.apple.developer.activities
+      - com.apple.security.application-groups:
+          - "group.com.9K7KS4YY22.StockWidgetApp.shared"
 
   StockWidgetExtension:
     type: app-extension
     platform: iOS
-    deploymentTarget: "16.0"
+    deploymentTarget: "16.1"
     sources:
       - path: StockWidgetExtension
+      - path: Shared
     settings:
       INFOPLIST_FILE: StockWidgetExtension/Info.plist
       PRODUCT_BUNDLE_IDENTIFIER: com.9K7KS4YY22.StockWidgetApp.extension
     entitlements:
       path: StockWidgetExtension/StockWidgetExtension.entitlements
+    capabilities:
+      - com.apple.developer.activities
+      - com.apple.security.application-groups:
+          - "group.com.9K7KS4YY22.StockWidgetApp.shared"

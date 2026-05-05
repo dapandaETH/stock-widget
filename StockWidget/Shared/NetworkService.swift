@@ -7,21 +7,21 @@ actor NetworkService {
     private var cache: [String: (quote: StockQuote, timestamp: Date)] = [:]
     private let cacheDuration: TimeInterval = 25
 
-    func fetchQuotes() async -> [StockQuote] {
-        await withTaskGroup(of: StockQuote?.self) { group in
-            for item in StockQuote.watchlist {
-                group.addTask {
-                    await self.fetchQuote(ticker: item.id, displayName: item.displayName)
+    func fetchQuotes(watchlist: [String]) async -> [StockQuote] {
+        await withTaskGroup(of: (Int, StockQuote).self) { group in
+            for (index, ticker) in watchlist.enumerated() {
+                let displayName = WatchlistStore.shared.displayName(for: ticker)
+                group.addTask { [index, ticker, displayName] in
+                    let quote = await self.fetchQuote(ticker: ticker, displayName: displayName)
+                    return (index, quote ?? StockQuote(id: ticker, displayName: displayName, price: 0, changePercent: 0))
                 }
             }
 
-            var results: [StockQuote] = []
-            for await quote in group {
-                if let quote {
-                    results.append(quote)
-                }
+            var results = [(Int, StockQuote)]()
+            for await result in group {
+                results.append(result)
             }
-            return results.sorted { $0.displayName < $1.displayName }
+            return results.sorted { $0.0 < $1.0 }.map { $0.1 }
         }
     }
 

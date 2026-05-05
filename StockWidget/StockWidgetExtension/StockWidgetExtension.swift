@@ -3,19 +3,19 @@ import SwiftUI
 
 struct Provider: TimelineProvider {
     let service = NetworkService.shared
+    let store = WatchlistStore.shared
 
     func placeholder(in context: Context) -> StockEntry {
-        StockEntry(date: Date(), quotes: [
-            .placeholder, .placeholder, .placeholder
-        ])
+        let count = store.watchlist.count
+        return StockEntry(date: Date(), quotes: Array(repeating: .placeholder, count: count))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (StockEntry) -> Void) {
         Task {
-            let quotes = await service.fetchQuotes()
+            let quotes = await service.fetchQuotes(watchlist: store.watchlist)
             let entry = StockEntry(
                 date: Date(),
-                quotes: quotes.isEmpty ? [.placeholder, .placeholder, .placeholder] : quotes
+                quotes: quotes.isEmpty ? Array(repeating: .placeholder, count: store.watchlist.count) : quotes
             )
             completion(entry)
         }
@@ -23,13 +23,13 @@ struct Provider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<StockEntry>) -> Void) {
         Task {
-            let quotes = await service.fetchQuotes()
+            let quotes = await service.fetchQuotes(watchlist: store.watchlist)
             let now = Date()
             let entries: [StockEntry] = (0..<10).map { i in
                 let entryDate = Calendar.current.date(byAdding: .second, value: i * 30, to: now)!
                 return StockEntry(
                     date: entryDate,
-                    quotes: quotes.isEmpty ? [.placeholder, .placeholder, .placeholder] : quotes
+                    quotes: quotes.isEmpty ? Array(repeating: .placeholder, count: store.watchlist.count) : quotes
                 )
             }
             let reloadDate = Calendar.current.date(byAdding: .second, value: 300, to: now)!
@@ -78,7 +78,7 @@ struct StockWidget: Widget {
             StockWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("Stock Prices")
-        .description("Track SNDK, BTC, and ETH prices.")
+        .description("Track your stock prices.")
         .supportedFamilies([.accessoryRectangular])
     }
 }
