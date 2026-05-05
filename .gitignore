@@ -1,1 +1,4 @@
 .superpowers/
+.worktrees/
+.DS_Store
+*.xcuserdata
