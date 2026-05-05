@@ -5,6 +5,7 @@ struct MainView: View {
     @State private var prices: [String: StockQuote] = [:]
     @State private var isActive = false
     @State private var newTicker = ""
+    @State private var starredTicker = WatchlistStore.shared.starredTicker
     @State private var errorMessage: String?
     @State private var showError = false
 
@@ -34,6 +35,11 @@ struct MainView: View {
                     ForEach(watchlist.indices, id: \.self) { index in
                         let ticker = watchlist[index]
                         HStack {
+                            Button(action: { toggleStar(ticker) }) {
+                                Image(systemName: starredTicker == ticker ? "star.fill" : "star")
+                                    .foregroundColor(starredTicker == ticker ? .yellow : .gray)
+                            }
+                            .buttonStyle(.plain)
                             Text(WatchlistStore.shared.displayName(for: ticker))
                                 .font(.subheadline.weight(.semibold))
                             Spacer()
@@ -75,6 +81,7 @@ struct MainView: View {
             }
             .onAppear {
                 watchlist = WatchlistStore.shared.watchlist
+                starredTicker = WatchlistStore.shared.starredTicker
                 isActive = LiveActivityManager.shared.isActive
                 Task { await refreshPrices() }
             }
@@ -106,6 +113,14 @@ struct MainView: View {
     private func stopLiveActivity() async {
         await LiveActivityManager.shared.stop()
         isActive = false
+    }
+
+    private func toggleStar(_ ticker: String) {
+        WatchlistStore.shared.star(ticker)
+        starredTicker = ticker
+        if LiveActivityManager.shared.isActive {
+            Task { await LiveActivityManager.shared.update() }
+        }
     }
 
     private func moveStock(from source: IndexSet, to destination: Int) {

@@ -14,12 +14,12 @@ struct StockQuote: Identifiable, Codable, Hashable {
     )
 
     var priceString: String {
-        return String(format: "$%.2f", price)
+        return String(format: "%.1f", price)
     }
 
     var changeString: String {
         let sign = changePercent >= 0 ? "+" : ""
-        return "\(sign)\(String(format: "%.2f", changePercent))%"
+        return "\(sign)\(String(format: "%.1f", changePercent))%"
     }
 
     var isPositive: Bool { changePercent >= 0 }
